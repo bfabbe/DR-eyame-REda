@@ -1,0 +1,38 @@
+# Cloudflare Workers + D1 + R2 configuration for Dr Eyame Reda
+# Replace placeholders before deploying. Do NOT commit secrets.
+
+name = "dr-eyame-reda"
+main = "worker/index.ts"
+compatibility_date = "2026-01-15"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*"]
+
+[vars]
+APP_NAME = "Dr Eyame Reda"
+DEFAULT_TIMEZONE = "Africa/Casablanca"
+DEFAULT_CURRENCY = "MAD"
+
+# Cloudflare D1 Database (create with: wrangler d1 create dr-eyame-reda-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "dr-eyame-reda-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Cloudflare R2 Private Bucket (create with: wrangler r2 bucket create dr-eyame-reda-documents)
+[[r2_buckets]]
+binding = "DOCUMENTS_BUCKET"
+bucket_name = "dr-eyame-reda-documents"
+
+# Secrets (set via: wrangler secret put <KEY>)
+# - SESSION_SECRET
+# - BACKUP_ENCRYPTION_KEY
+# - INITIAL_DOCTOR_PASSWORD (optional first-boot only)
+
+[env.production]
+name = "dr-eyame-reda-prod"
+# routes = [{ pattern = "cabinet.example.ma", custom_domain = true }]

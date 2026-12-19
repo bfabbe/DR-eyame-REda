@@ -1,0 +1,6 @@
+{
+  "name": "Dr Eyame Reda",
+  "description": "Application de gestion de cabinet médical pour Dr. Eyame Reda — Médecin généraliste au Maroc. Dossiers patients, rendez-vous, salle d'attente, consultations, ordonnances, facturation en MAD et mode hors ligne.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
